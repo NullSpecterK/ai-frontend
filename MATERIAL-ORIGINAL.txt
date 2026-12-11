@@ -95,7 +95,6 @@ with st.sidebar:
         **MODELO:**llama-3.1-8b-instruct (nvidia)
         **BANCO:** SQLite
         **MEMORIA**Ultimas 3 Interações
-        **AUTOR:** Kaiky yoshio
     """)
     st.divider()
     st.caption(f"total de mensagens:{len(st.session_state.messages)}")

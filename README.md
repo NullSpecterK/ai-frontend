@@ -1,7 +1,6 @@
 # IA Front — Interface de Chat com Memória
 
-**Autor:** Kaiky Yoshio Ono Marins  
-**Categoria:** Python · Streamlit · IA generativa  
+**Categoria:** Python · Streamlit · IA generativa
 **Status:** Protótipo de estudo
 
 ## Visão geral
@@ -27,5 +26,3 @@ Interface web experimental em Streamlit para conversar com um agente de IA. O c�
 ## Material e execução
 
 O código original está preservado em [MATERIAL-ORIGINAL.txt](./MATERIAL-ORIGINAL.txt). Instale as dependências adequadas e configure a chave de API no ambiente local. Não publique arquivos `.env` nem credenciais no Git.
-
-© 2026 Kaiky Yoshio Ono Marins.
