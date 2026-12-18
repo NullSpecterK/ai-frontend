@@ -1,16 +1,10 @@
-MATERIAL ORIGINAL PRESERVADO
-
-Este arquivo guarda o conteúdo que antes estava no README.md. Ele foi preservado para manter os exemplos e anotações originais acessíveis durante a organização do portfólio.
-
-IMPORTANTE: valores que pareciam chaves de API foram substituídos por SUA_CHAVE_NVIDIA_AQUI. Use variáveis de ambiente para credenciais e nunca publique tokens.
-
---- CONTEÚDO ANTERIOR ---
-
-# IA-Front
+# Estudo de chat com histórico em memória
+import os
+from uuid import uuid4
 import streamlit as st
 from agno.agent import Agent
 from agno.models.openai import OpenAIChat
-from agno.db.sqlite import SqliteDb
+
 
 st.set_page_config(
     page_title="Agente de IA com Memória",
@@ -21,20 +15,20 @@ st.set_page_config(
 st.title("🤖 Agente de Ia com Memória")
 st.markdown("Conversa com um agente inteligente que mantem histórico de iteração")
 
-API_KEY = ""
 
+st.caption("Sua pergunta e até três interações da sessão são processadas pela NVIDIA.")
 if "agente" not in st.session_state:
+    st.session_state.session_id = uuid4().hex
     st.session_state.agente = Agent(
         model=OpenAIChat(
             id="meta/llama-3.1-8b-instruct",
-            api_key=API_KEY,
+            api_key=os.environ["NVIDIA_API_KEY"],
             base_url="https://integrate.api.nvidia.com/v1"
         ),
         instructions="""
         Voce é um assitente útil e profissional.
         responda de forma clara, pedagogica e resumida.
         """,
-        db=SqliteDb(db_file="agente.db"),
         add_history_to_context=True,
         num_history_runs=3,
         markdown=True
@@ -67,7 +61,7 @@ if user_input:
         try:
             response = st.session_state.agente.run(
                 user_input,
-                session_id="1"
+                session_id=st.session_state.session_id
             )
             response_text = (
                 response.content
@@ -87,13 +81,14 @@ if user_input:
 with st.sidebar:
     st.title("Configurações")
     if st.button("🧹Limpar Conversa"):
-        st.session_state.messages = []
+        for key in ("messages", "agente", "session_id"):
+            st.session_state.pop(key, None)
         st.rerun()
     st.divider()
     st.subheader("Informações")
     st.info("""
         **MODELO:**llama-3.1-8b-instruct (nvidia)
-        **BANCO:** SQLite
+        **HISTÓRICO:** somente nesta sessão
         **MEMORIA**Ultimas 3 Interações
     """)
     st.divider()

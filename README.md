@@ -5,14 +5,14 @@
 
 ## Visão geral
 
-Interface web experimental em Streamlit para conversar com um agente de IA. O código demonstra histórico de mensagens na sessão, apresentação das mensagens em formato de chat e persistência da memória do agente com SQLite.
+Interface web experimental em Streamlit para conversar com um agente de IA. O código demonstra histórico de mensagens na sessão, apresentação das mensagens em formato de chat e memória temporária separada por sessão.
 
 ## Recursos demonstrados
 
 - Interface de conversa com Streamlit.
 - Histórico de mensagens durante a sessão.
 - Respostas geradas por modelo de linguagem.
-- Persistência de contexto usando SQLite.
+- Limpeza das mensagens e do agente local.
 - Ação para limpar a conversa.
 
 ## Tecnologias
@@ -20,9 +20,9 @@ Interface web experimental em Streamlit para conversar com um agente de IA. O c�
 - Python
 - Streamlit
 - Agno
-- SQLite
+- NVIDIA_API_KEY no ambiente do servidor
 - NVIDIA NIM / endpoint compatível com OpenAI
 
 ## Material e execução
 
-O código original está preservado em [MATERIAL-ORIGINAL.txt](./MATERIAL-ORIGINAL.txt). Instale as dependências adequadas e configure a chave de API no ambiente local. Não publique arquivos `.env` nem credenciais no Git.
+O exemplo revisado está em [MATERIAL-ORIGINAL.txt](./MATERIAL-ORIGINAL.txt). Instale as dependências adequadas e configure a chave de API no ambiente local. Não publique arquivos `.env` nem credenciais no Git.
